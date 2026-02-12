@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Zainab ❤️</title>
+
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background-color: #fff0f5;
+        margin-top: 40px;
+        overflow-x: hidden;
+    }
+
+    h2 {
+        color: #ff4d6d;
+    }
+
+    img {
+        width: 280px;
+        border-radius: 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+
+    img:hover {
+        transform: scale(1.05);
+    }
+
+    #message {
+        font-size: 30px;
+        color: #ff1e56;
+        margin-top: 20px;
+        display: none;
+    }
+
+    #player {
+        display: none;
+        margin-top: 20px;
+    }
+
+    #question {
+        display: none;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        background-color: #ff4d6d;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #ff1e56;
+    }
+
+    /* Heart animation */
+    .heart {
+        position: fixed;
+        font-size: 24px;
+        animation: floatUp 2s linear forwards;
+    }
+
+    @keyframes floatUp {
+        0% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(-200px);
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+<h2>Tap the puppy Zainab 🐶</h2>
+
+<img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d"
+onclick="showLove(event)" alt="Cute Puppy">
+
+<div id="message">I love you Zainab ❤️</div>
+
+<div id="player">
+    <iframe width="300" height="170"
+    src="https://www.youtube.com/embed/nSDgHBxUbVQ?autoplay=1"
+    title="Photograph - Ed Sheeran"
+    frameborder="0"
+    allow="autoplay"></iframe>
+</div>
+
+<div id="question">
+    <p style="font-size:22px; color:#ff4d6d;">Will you always be mine? 💖</p>
+    <button onclick="sayYes()">Yes</button>
+</div>
+
+<div id="response" style="font-size:24px; color:#ff1e56; margin-top:15px;"></div>
+
+<script>
+function showLove(e) {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("player").style.display = "block";
+    document.getElementById("question").style.display = "block";
+
+    createHearts(e.clientX, e.clientY);
+}
+
+// Create floating hearts
+function createHearts(x, y) {
+    for (let i = 0; i < 12; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = (x + Math.random()*60 - 30) + "px";
+        heart.style.top = (y + Math.random()*60 - 30) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 2000);
+    }
+}
+
+function sayYes() {
+    document.getElementById("response").innerHTML = "Forever and always, Zainab ❤️";
+}
+</script>
+
+</body>
+</html>
